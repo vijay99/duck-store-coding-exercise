@@ -1,0 +1,50 @@
+### Warehouse: paginated list
+GET http://localhost:8080/api/ducks?page=0&size=20
+
+### Add stock (repeat with the same key and body to test idempotent retry)
+POST http://localhost:8080/api/ducks
+Content-Type: application/json
+Idempotency-Key: duck-add-red-large-001
+
+{
+  "color": "Red",
+  "size": "Large",
+  "price": 12.50,
+  "quantity": 10
+}
+
+### Add more stock: use a DIFFERENT key for a genuinely new increment
+POST http://localhost:8080/api/ducks
+Content-Type: application/json
+Idempotency-Key: duck-add-red-large-002
+
+{
+  "color": "Red",
+  "size": "Large",
+  "price": 12.50,
+  "quantity": 7
+}
+
+### Edit: replace {{duckId}} with the UUID returned by POST
+PUT http://localhost:8080/api/ducks/{{duckId}}
+Content-Type: application/json
+
+{
+  "price": 13.00,
+  "quantity": 17
+}
+
+### Store quote
+POST http://localhost:8080/api/store/quote
+Content-Type: application/json
+
+{
+  "color": "Red",
+  "size": "Large",
+  "quantity": 101,
+  "country": "India",
+  "shippingMode": "Air"
+}
+
+### Logical delete
+DELETE http://localhost:8080/api/ducks/{{duckId}}

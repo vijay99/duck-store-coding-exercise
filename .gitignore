@@ -1,0 +1,15 @@
+# Java / Maven
+**/target/
+*.class
+
+# IntelliJ
+.idea/
+*.iml
+
+# Node
+node_modules/
+dist/
+
+# Local secrets / environment
+.env
+*.local.yml
